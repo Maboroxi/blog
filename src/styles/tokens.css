@@ -1,0 +1,21 @@
+/* 设计令牌：移植自 unfinished-notes-template/style.css 的 :root 与 body.dark。
+   浅色为默认；深色由 themeStore 切换 body.dark 类生效。 */
+:root {
+    --bg: #f8f9f5;
+    --surface: #fff;
+    --ink: #252e29;
+    --muted: #82897f;
+    --line: #e0e4da;
+    --green: #365847;
+    --soft: #edf1e7;
+    --serif: 'Noto Serif SC', 'Songti SC', SimSun, serif;
+}
+body.dark {
+    --bg: #1b241f;
+    --surface: #222e26;
+    --ink: #e3e9dc;
+    --muted: #a0ac97;
+    --line: #374337;
+    --green: #a6bf96;
+    --soft: #2a382c;
+}

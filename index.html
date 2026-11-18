@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="未完，一个关于技术、研究与持续生长的想法的个人博客。" />
+    <meta name="theme-color" content="#f7f8f3" />
+    <title>未完 · Notes — 在探索中，慢慢生长。</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <script>
+      // 防闪烁：首屏前读取主题偏好，深色则立即给 body 加 dark 类（与 themeStore 共用键）
+      try { if (localStorage.getItem('unfinished-theme') === 'dark') document.body.classList.add('dark'); } catch (e) {}
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

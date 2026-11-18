@@ -1,0 +1,36 @@
+/* 全局样式入口：Tailwind v4 + 运行时设计令牌 + 薄基础层。
+   组件/页面样式为 JSX 工具类；Markdown.css 由 Markdown.tsx 就近引入（无层，天然优先）。 */
+@import "tailwindcss";
+@import "./styles/tokens.css";
+@import "./styles/base.css";
+
+/* 内容扫描排除文档/模板：它们含示例类名（rounded-full/items-end 等），避免误生成无用 CSS */
+@source not "../docs";
+@source not "../CLAUDE.md";
+@source not "../README.md";
+
+/* 桌面优先、含边界断点：用字面 max-width（内置 max-* 编译为排他的 width<，边界宽度会差 1px）。
+   变体的定义顺序决定生成规则的先后；特异性（优先级）相同时，后定义的规则覆盖先定义的。
+   所以 mobile 排在 tablet 之后（≤650px 两者都命中，要让 mobile 生效），dark 排在最后（冲突时让 dark 生效）。 */
+@custom-variant wide   (@media (min-width: 1500px));
+@custom-variant laptop (@media (max-width: 1240px));
+@custom-variant tablet (@media (max-width: 900px));
+@custom-variant mobile (@media (max-width: 650px));
+@custom-variant dark (&:where(body.dark, body.dark *));
+
+@theme {
+    --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft Yahei', sans-serif;
+    --breakpoint-*: initial; /* 禁用默认 mobile-first 断点，杜绝误用 sm:/max-md: */
+}
+
+/* inline 关键：工具类内联 var(--xxx)，在“使用处元素”求值 → 跟随 body.dark 运行时换值。
+   非 inline 会在 :root 解析成浅色并继承，暗色静默失效。不映射未用的 --surface。 */
+@theme inline {
+    --color-bg: var(--bg);
+    --color-ink: var(--ink);
+    --color-muted: var(--muted);
+    --color-line: var(--line);
+    --color-green: var(--green);
+    --color-soft: var(--soft);
+    --font-serif: var(--serif);
+}

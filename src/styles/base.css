@@ -1,0 +1,80 @@
+/* 全局基础（薄层）：Tailwind preflight 之上的必要补偿 + 元素级布局。
+   preflight 已覆盖 box-sizing / button·a reset / svg display:block / [hidden]，此处只保留差异项。
+   元素级 header/main/footer 宽度供裸 <main>（DataGate）与各页复用，保留元素级而非容器类。 */
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 40px;
+        scrollbar-gutter: stable; /* 页面高度变化时保留滚动条空间，避免导航横向跳动 */
+    }
+
+    body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        font-size: 14px;
+        line-height: normal; /* 抵消 preflight html{line-height:1.5}，恢复模板 normal */
+        -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+        cursor: pointer; /* v4 preflight 不再给 pointer，恢复 */
+    }
+
+    input {
+        color: revert; /* preflight 给 input color:inherit；恢复 UA 默认色（复选框外观随 accent-color） */
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    button:focus-visible, a:focus-visible, input:focus-visible {
+        outline: 2px solid #87a17b;
+        outline-offset: 5px;
+    }
+
+    header, main, footer {
+        max-width: 1160px;
+        margin: auto;
+    }
+
+    @media (min-width: 1500px) {
+        header, main, footer {
+            max-width: 1220px;
+        }
+    }
+
+    @media (max-width: 1240px) {
+        header, main, footer {
+            margin-left: 40px;
+            margin-right: 40px;
+        }
+    }
+
+    @media (max-width: 900px) {
+        header, main, footer {
+            margin-left: 25px;
+            margin-right: 25px;
+        }
+    }
+
+    @media (max-width: 650px) {
+        header, main, footer {
+            margin-left: 22px;
+            margin-right: 22px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        * {
+            transition: none !important;
+        }
+    }
+}
