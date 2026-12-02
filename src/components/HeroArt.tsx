@@ -42,9 +42,7 @@ function HeroArt() {
                 <text x="113" y="122" fontSize="11" fill="#50654b" fontFamily="monospace" textAnchor="middle">ideas.connect()</text>
                 <rect x="326" y="314" width="133" height="32" rx="5" fill="#f9faf5" stroke="#c8d1c0"/>
                 <text x="392.5" y="334" fontSize="11" fill="#50654b" fontFamily="monospace" textAnchor="middle">learning.grow()</text>
-                <text x="221" y="384" fontSize="10" letterSpacing="2" fill="#7d8c74" fontFamily="monospace">WORK IN PROGRESS</text>
             </svg>
-            {/*<span className="mt-0 block text-center font-serif text-[11px] tracking-[2px] text-[#8b9483] mobile:mt-[-3px] mobile:text-[9px]">每一个想法，都有生长的可能。</span>*/}
         </div>
     );
 }

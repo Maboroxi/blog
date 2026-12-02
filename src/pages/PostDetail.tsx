@@ -7,9 +7,9 @@ import {pageTitle} from "../lib/site.ts";
 import Markdown from "../components/Markdown.tsx";
 import ArticlePagination from "../components/ArticlePagination.tsx";
 import NotFound from "./NotFound.tsx";
-import {eyebrow, liveDot, articlePage, articleWrap, articleBack, articleH1, articleSummary} from "../lib/styles.ts";
+import {eyebrow, articlePage, articleWrap, articleBack, articleH1, articleSummary} from "../lib/styles.ts";
 
-/** 文章详情页：标题/摘要/meta + Markdown 正文 + 签名 + 上一篇/下一篇。缺失文章渲染 NotFound。 */
+/** 文章详情页：标题、摘要、元数据、Markdown 正文与翻页。缺失文章渲染 NotFound。 */
 function PostDetail() {
     const {slug} = useParams();
     const posts = usePostStore(state => state.posts);
@@ -35,7 +35,7 @@ function PostDetail() {
                 <Link className={articleBack} to="/writing">← 返回文章列表</Link>
                 <article aria-labelledby="articleTitle">
                     <div className="border-b border-b-line pb-[28px] mb-[30px] mobile:pb-[23px] mobile:mb-[24px]">
-                        <span className={`${eyebrow} text-[10px] text-green tablet:text-[8px]`}>{post.category} / NOTES</span>
+                        <span className={`${eyebrow} text-[10px] text-green tablet:text-[8px]`}>{post.category}</span>
                         <h1 id="articleTitle" ref={headingRef} tabIndex={-1} className={articleH1}>{post.title}</h1>
                         <p className={articleSummary}>{post.excerpt}</p>
                         <div className="flex flex-wrap gap-[12px] text-[11px] leading-[1.8] text-muted [overflow-wrap:anywhere] mobile:gap-[8px] mobile:text-[10px]">
@@ -47,7 +47,6 @@ function PostDetail() {
                     <div className="text-[16px] leading-[2.05] text-ink [overflow-wrap:anywhere]">
                         <Markdown>{post.content}</Markdown>
                     </div>
-                    <div className="flex items-center gap-[10px] border-t border-t-line pt-[25px] mt-[45px] text-[11px] leading-[1.9] text-muted mobile:text-[10px]"><span className={liveDot}></span> 未完 / NOTES · 把想法留在这里，让它继续生长。</div>
                 </article>
                 <ArticlePagination prev={prev} next={next}/>
             </div>

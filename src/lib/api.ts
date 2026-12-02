@@ -38,6 +38,12 @@ function normalizePost(raw: unknown): Post {
 
 /** 拉取全量文章（含 content）。单一请求路径，未来 OAuth credentials/401 在此一处接入。 */
 export async function fetchPosts(): Promise<Post[]> {
+    // 演示/测试开关：开启 VITE_USE_MOCK=true 时动态加载本地 Mock 数据，未开启时构建期会被 tree-shake 移除
+    if (import.meta.env.VITE_USE_MOCK === "true") {
+        const {MOCK_POSTS} = await import("./mockPosts.ts");
+        return MOCK_POSTS.map(normalizePost);
+    }
+
     let response: Response;
     try {
         response = await fetch(`${API_BASE}/posts`, {
